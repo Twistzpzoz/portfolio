@@ -48,8 +48,8 @@
     const dlg = document.createElement('dialog');
     dlg.className = 'viewer';
     dlg.setAttribute('aria-label', 'Image viewer');
-    dlg.innerHTML = '<div class="vf"><div class="vt"><span aria-live="polite"></span><button type="button" data-a="close">Close ✕</button></div>' +
-      '<div class="vs"><img alt=""></div><div class="vn"><button type="button" data-a="prev">← Prev</button><button type="button" data-a="next">Next →</button></div></div>';
+    dlg.innerHTML = '<div class="vf"><div class="vt"><span aria-live="polite"></span><button type="button" data-a="close">Close</button></div>' +
+      '<div class="vs"><img alt=""></div><div class="vn"><button type="button" data-a="prev">Previous</button><button type="button" data-a="next">Next</button></div></div>';
     document.body.appendChild(dlg);
     const img = dlg.querySelector('img'), cap = dlg.querySelector('.vt span');
     let i = 0;
