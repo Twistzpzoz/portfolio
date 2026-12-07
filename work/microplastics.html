@@ -5,19 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Microplastics detection — Case study · Myo Ko Zin</title>
 <meta name="description" content="Research case study: comparing four deep learning models for low-cost microplastics detection, presented at iSTEM-Ed 2026.">
-<meta name="theme-color" content="#f4efe6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0d14" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Microplastics detection — Myo Ko Zin">
 <meta property="og:description" content="Research case study: comparing four deep learning models for low-cost microplastics detection, presented at iSTEM-Ed 2026.">
-<meta property="og:image" content="../images/web/research-04-detection-results-1600.webp">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23121110'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='40' fill='%23f4efe6'%3EM%3C/text%3E%3Ccircle cx='50' cy='48' r='5' fill='%23ff4a17'/%3E%3C/svg%3E">
+<meta property="og:image" content="https://portfolio-myokozin-11.vercel.app/images/web/research-04-detection-results-1600.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0d14'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='500' font-size='34' fill='%23eef0f5'%3EM%3C/text%3E%3C/svg%3E">
 <script>
   document.documentElement.classList.add('js');
   try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap">
 <link rel="stylesheet" href="../assets/css/site.css">
 </head>
 <body>
@@ -25,7 +26,7 @@
 
 <header class="masthead">
   <div class="wrap">
-    <a class="mark" href="../" aria-label="Myo Ko Zin, home">MKZ<span>.</span></a>
+    <a class="mark" href="../" aria-label="Myo Ko Zin, home">Myo Ko Zin</a>
     <div class="right">
       <nav aria-label="Main">
         <ul>
@@ -45,7 +46,7 @@
 <main id="main" class="wrap">
   <article>
     <header class="case-hero">
-      <a class="back" href="../#work"><span aria-hidden="true">←</span> All work</a>
+      <a class="back" href="../#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> All work</a>
       <div class="issue"><span class="kicker">Case study 03</span><span class="kicker">Research · Data &amp; AI</span></div>
       <h1 class="long">Finding <em>microplastics</em> with computer vision</h1>
       <div class="dek"><p>Can a cheap USB microscope and the right AI model let any school lab detect microplastics? <em>A four-phase pipeline, four models, one fair comparison.</em></p></div>
@@ -54,7 +55,7 @@
 
     <div class="case-cover"><button class="frame zoom" type="button" data-full="../images/web/research-04-detection-results-1600.webp" aria-label="Enlarge: Detection results: four models drawing boxes around microplastic particles in microscope images"><img src="../images/web/research-04-detection-results-1600.webp" srcset="../images/web/research-04-detection-results-960.webp 960w, ../images/web/research-04-detection-results-1600.webp 1600w" sizes="(min-width: 1360px) 1280px, 94vw" width="1600" height="900" alt="Detection results: four models drawing boxes around microplastic particles in microscope images" fetchpriority="high"></button></div>
 
-    <section class="chapter" aria-labelledby="c1"><header><span class="n">§ 01</span><h2 id="c1">The problem</h2></header><div class="body prose reveal">
+    <section class="chapter" aria-labelledby="c1"><header><span class="n">01</span><h2 id="c1">The problem</h2></header><div class="body prose reveal">
 <p>Microplastics, plastic particles smaller than 5 mm, are now found in oceans, rivers, soil and human tissue. Recent studies link them to cardiovascular risk and immune responses.</p>
 <p>The accurate way to identify them, <strong>FTIR or Raman spectroscopy</strong>, is too expensive for most undergraduate labs. Counting particles by eye under a microscope is cheap, but slow, subjective and error-prone.</p>
 <h3>The gap we found</h3>
@@ -62,11 +63,11 @@
 <li><strong>No low-cost pipeline:</strong> existing AI tools assume expensive equipment or clean, lab-quality images.</li>
 <li><strong>No fair comparison:</strong> segmentation and detection models report incompatible metrics (mIoU versus mAP), so they can't be ranked directly.</li>
 <li><strong>No integrated STEM framework</strong> combining wet-lab chemistry, hardware and AI for undergraduates.</li>
-</ul></div></section><section class="chapter" aria-labelledby="c2"><header><span class="n">§ 02</span><h2 id="c2">My role</h2></header><div class="body prose reveal">
+</ul></div></section><section class="chapter" aria-labelledby="c2"><header><span class="n">02</span><h2 id="c2">My role</h2></header><div class="body prose reveal">
 <p>I'm the <strong>first author</strong> of the paper. I worked through the full research cycle with two fellow students under our advisor: sample preparation, microscopy imaging, annotation in Roboflow, model training in Python on Google Colab, statistical analysis and writing.</p>
-<p>I also built the conference slides and gave the <strong>oral presentation</strong> at the 11th International STEM Education Conference.</p></div></section><section class="chapter" aria-labelledby="c3"><header><span class="n">§ 03</span><h2 id="c3">The process</h2></header><div class="body prose reveal">
+<p>I also built the conference slides and gave the <strong>oral presentation</strong> at the 11th International STEM Education Conference.</p></div></section><section class="chapter" aria-labelledby="c3"><header><span class="n">03</span><h2 id="c3">The process</h2></header><div class="body prose reveal">
 <ol class="steps"><li><div><b>Wet lab: extract the particles</b><p>Sand from Bang Saen Beach, Chonburi, separated with saturated salt water. Plastics float and sediment sinks. Then fine-mesh filtration, air drying and optical confirmation.</p></div></li><li><div><b>Hardware: low-cost imaging</b><p>A consumer 40× USB microscope with dual LED lighting. 4032×3024 images, resized to 1920×1080 and annotated by hand in Roboflow with bounding boxes and masks.</p></div></li><li><div><b>AI: four models, three training stages</b><p>Two detectors (Faster R-CNN, YOLOv5) and two segmenters (U-Net, Mask R-CNN). Each learned basic shapes from a public dataset, was fine-tuned on 50 local beach images, then adapted with 30 curated images to cope with USB-microscope glare.</p></div></li><li><div><b>Evaluation: one fair yardstick</b><p>We converted every model's output into bounding boxes using morphological opening, closing and contour detection, then scored all four on precision, recall and F1 at IoU ≥ 0.5. A Contamination Percentage (Cp) turns detections into an environmental severity measure.</p></div></li></ol>
-<figure class="fig reveal"><button class="zoom" type="button" data-full="../images/web/research-03-framework-pipeline-1600.webp" aria-label="Enlarge: The four-phase iSTEM framework pipeline"><img src="../images/web/research-03-framework-pipeline-1600.webp" srcset="../images/web/research-03-framework-pipeline-960.webp 960w, ../images/web/research-03-framework-pipeline-1600.webp 1600w" sizes="(min-width: 900px) 58vw, 94vw" width="1600" height="900" alt="The four-phase iSTEM framework pipeline" loading="lazy"></button><figcaption><b>Fig.</b><span>The iSTEM framework: chemistry, hardware, AI and mathematics in one pipeline.</span></figcaption></figure></div></section><section class="chapter" aria-labelledby="c4"><header><span class="n">§ 04</span><h2 id="c4">The results</h2></header><div class="body prose reveal">
+<figure class="fig reveal"><button class="zoom" type="button" data-full="../images/web/research-03-framework-pipeline-1600.webp" aria-label="Enlarge: The four-phase iSTEM framework pipeline"><img src="../images/web/research-03-framework-pipeline-1600.webp" srcset="../images/web/research-03-framework-pipeline-960.webp 960w, ../images/web/research-03-framework-pipeline-1600.webp 1600w" sizes="(min-width: 900px) 58vw, 94vw" width="1600" height="900" alt="The four-phase iSTEM framework pipeline" loading="lazy"></button><figcaption><b>Fig.</b><span>The iSTEM framework: chemistry, hardware, AI and mathematics in one pipeline.</span></figcaption></figure></div></section><section class="chapter" aria-labelledby="c4"><header><span class="n">04</span><h2 id="c4">The results</h2></header><div class="body prose reveal">
 <div class="table-wrap"><table class="data">
 <caption class="kicker" style="text-align:left;caption-side:top;padding-bottom:10px">Model comparison on the holdout set</caption>
 <thead><tr><th scope="col">Model</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">F1-score</th></tr></thead>
@@ -88,7 +89,7 @@
 
   <a class="next" href="at-chris.html">
     <span class="kicker">Next case study · 04</span>
-    <b><span class="u">At Chris</span> <span class="arrow" aria-hidden="true">→</span></b>
+    <b><span class="u">At Chris</span> <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></b>
   </a>
 </main>
 
